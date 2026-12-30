@@ -1054,7 +1054,7 @@ function frame(i){
 }
 function tick(){
  let now=performance.now();if(!paused)elapsed+=now-when;when=now;
- if(elapsed>=60000){exit();$('lesson').scrollIntoView({block:'start'});$('storyBody').querySelector('button').focus({preventScroll:true});return}
+ if(elapsed>=60000){exit();return}
  let i=Math.floor(elapsed/10000);if(i!==scene)frame(i);
  $('progressFill').style.width=elapsed/600+'%';put('clock',Math.ceil((60000-elapsed)/1000)+'s left')
 }
